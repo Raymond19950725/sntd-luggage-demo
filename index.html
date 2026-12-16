@@ -1044,26 +1044,258 @@ button { cursor: pointer; border: none; background: none; padding: 0; color: inh
   font-weight: 500;
 }
 
-/* ==================== 师傅端头部与大厅 ==================== */
+/* ==================== 师傅端（适老极简大字高对比 · 重点一目了然） ==================== */
 .driver-banner {
-  background:
-    radial-gradient(circle at 88% 12%, rgba(94, 234, 212, 0.22) 0%, transparent 50%),
-    linear-gradient(135deg, #0A4A44 0%, #0F6A62 60%, #117D73 100%);
+  background: linear-gradient(135deg, #0D5C54 0%, #117A6F 100%);
   color: #FFFFFF;
-  border-radius: 18px;
-  padding: 14px 15px;
-  margin-bottom: 11px;
-  box-shadow: 0 8px 20px rgba(10, 74, 68, 0.2);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 16px rgba(13, 92, 84, 0.18);
 }
-.driver-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 11px; }
+.drv-top-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.drv-name-badge {
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+.drv-plate-sub {
+  font-size: 11.5px;
+  color: #CCFBF1;
+  margin-top: 1px;
+}
+.driver-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 .driver-stat-box {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.driver-stat-val { font-size: 26px; font-weight: 600; line-height: 1; color: #FFFFFF; }
+.driver-stat-lbl { font-size: 13px; color: #E6FFFA; font-weight: 500; }
+
+/* 适老大号筛选按钮 */
+.drv-filter-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.drv-filter-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.drv-ftab {
+  height: 38px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1px solid #DCE5EE;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.drv-ftab.active {
+  background: #0F766E;
+  border-color: #0F766E;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+}
+
+/* 师傅专属极简大字卡片 */
+.drv-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  padding: 15px;
+  margin-bottom: 13px;
+  border: 1px solid #E2E9F2;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.05);
+  position: relative;
+}
+.drv-card.urgent {
+  border: 1.5px solid #F6B3C0;
+  background: linear-gradient(180deg, #FFFDFE 0%, #FFFFFF 100%);
+}
+.drv-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.drv-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.drv-badge-big {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.drv-badge-urgent { background: #E11D48; color: #FFFFFF; }
+.drv-badge-monthly { background: #EBF4FF; color: #1956C8; }
+.drv-badge-self { background: #E8FAF1; color: #098A5B; }
+
+.drv-price-big {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1D2433;
+  line-height: 1;
+}
+
+/* 重点 1：大字目的地与门牌地址 */
+.drv-dest-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.drv-dest-title {
+  font-size: 19px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.25;
+}
+.drv-dest-from {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.drv-addr-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2C3545;
+  line-height: 1.48;
+  margin-bottom: 10px;
+}
+
+/* 重点 2：件数 / 取件时间 / 航班 / 行李牌 清晰核验格 */
+.drv-key-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: #F5F8FC;
+  border: 1px solid #E7EEF7;
+  border-radius: 12px;
+  padding: 9px 8px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.drv-key-lbl { font-size: 11px; color: var(--muted); }
+.drv-key-val { font-size: 14px; font-weight: 600; color: #1D2433; margin-top: 2px; }
+.drv-key-val.em { color: #1F5EFF; }
+
+/* 重点 3：收件人 + 一键拨打电话大条 */
+.drv-contact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #F7FAF9;
+  border: 1px solid #DCEEE8;
   border-radius: 12px;
   padding: 9px 11px;
+  margin-bottom: 11px;
 }
-.driver-stat-val { font-size: 23px; font-weight: 600; line-height: 1.1; }
-.driver-stat-lbl { font-size: 10.5px; color: #CCFBF1; margin-top: 3px; font-weight: 400; }
+.drv-contact-name { font-size: 14px; font-weight: 600; color: #1D2433; }
+.drv-contact-phone { font-size: 13px; color: #4E5969; margin-top: 1px; }
+.drv-call-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #098A5B;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 重点 4：极简四步大字进度条 */
+.drv-steps-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.drv-step-pill {
+  padding: 6px 2px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  background: #F2F4F8;
+  color: #86909C;
+}
+.drv-step-pill.done { background: #E8FAF1; color: #098A5B; font-weight: 600; }
+.drv-step-pill.cur { background: #EEF4FF; color: #1F5EFF; font-weight: 600; box-shadow: inset 0 0 0 1.5px #93C5FD; }
+
+/* 重点 5：全宽超大防误触主操作按钮 */
+.drv-cta-full {
+  width: 100%;
+  height: 46px;
+  border-radius: 13px;
+  background: #0F766E;
+  color: #FFFFFF;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 5px 14px rgba(15, 118, 110, 0.24);
+}
+.drv-cta-full.urgent { background: #E11D48; box-shadow: 0 5px 14px rgba(225, 29, 72, 0.26); }
+.drv-cta-full.blue { background: #1F5EFF; box-shadow: 0 5px 14px rgba(31, 94, 255, 0.24); }
+.drv-cta-full.amber { background: #D97706; box-shadow: 0 5px 14px rgba(217, 119, 6, 0.24); }
+.drv-cta-full.green { background: #098A5B; box-shadow: 0 5px 14px rgba(9, 138, 91, 0.24); }
+.drv-cta-full.red { background: #E11D48; box-shadow: 0 5px 14px rgba(225, 29, 72, 0.24); }
+
+.drv-note-strip {
+  font-size: 12.5px;
+  color: #B45D09;
+  background: #FFF9EB;
+  border-radius: 9px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+.drv-warn-strip {
+  font-size: 13px;
+  font-weight: 600;
+  color: #BE123C;
+  background: #FFF1F3;
+  border: 1px solid #FAD5DD;
+  border-radius: 10px;
+  padding: 8px 11px;
+  margin-bottom: 10px;
+}
+.drv-sub-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 9px;
+  padding: 4px 0;
+}
 
 /* ==================== 机场运营端（值班首页 + 居中唯一强色大圆按钮） ==================== */
 .ops-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
@@ -3527,7 +3759,7 @@ function renderOrderDetail() {
   `;
 }
 
-// ---------- 5. 师傅端：抢单大厅（自由抢单不指定司机 + 急单置顶） ----------
+// ---------- 5. 师傅端：抢单大厅（适老极简大字版 · 重点一眼扫清 · 点一下就抢） ----------
 function renderDriverHall() {
   const drv = getDriverById(STATE.activeDriverId);
   const allPending = STATE.orders.filter(o => o.status === 'pending');
@@ -3538,80 +3770,95 @@ function renderDriverHall() {
   else if (STATE.hallFilter === 'self') list = list.filter(o => o.settlement === 'self');
   else if (STATE.hallFilter === 'urgent') list = list.filter(o => o.urgent);
 
-  // 严格按导图规则：急单固定排最前，带急单标识
+  // 急单固定排最前，带醒目急单标识
   list.sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || b.id.localeCompare(a.id));
   const urgentCnt = allPending.filter(o => o.urgent).length;
 
   return `
     <div class="driver-banner">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div class="drv-top-line">
         <div>
-          <div style="font-size:13.5px;font-weight:600">自由抢单大厅 · 急单自动置顶</div>
-          <div style="font-size:11px;color:#CCFBF1;margin-top:2px">不指定司机，大厅自己点一下即可连续抢多单</div>
+          <div class="drv-name-badge">${drv ? escapeHtml(drv.name) : ''} · ${drv ? escapeHtml(drv.plate) : ''}</div>
+          <div class="drv-plate-sub">急单已排在最前面，点下方大按钮直接抢单</div>
         </div>
-        <select class="f-ctrl" id="driverSwitcher" data-action="switch-driver" style="height:28px;font-size:11px;background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35)">
-          ${STATE.drivers.map(x => `<option value="${x.id}" ${x.id === STATE.activeDriverId ? 'selected' : ''} style="color:#0F172A">${escapeHtml(x.name)} (${x.authStatus === 'verified' ? '已认证' : '待审'})</option>`).join('')}
+        <select class="f-ctrl" id="driverSwitcher" data-action="switch-driver" style="height:28px;font-size:11.5px;background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.34)">
+          ${STATE.drivers.map(x => `<option value="${x.id}" ${x.id === STATE.activeDriverId ? 'selected' : ''} style="color:#1D2433">${escapeHtml(x.name)} (${x.authStatus === 'verified' ? '已认证' : '待审'})</option>`).join('')}
         </select>
       </div>
       <div class="driver-stat-row">
         <div class="driver-stat-box">
-          <div class="driver-stat-val num">${allPending.length}</div>
-          <div class="driver-stat-lbl">当前大厅待抢单（急单 ${urgentCnt}）</div>
+          <span class="driver-stat-lbl">大厅待抢</span>
+          <span class="driver-stat-val num">${allPending.length}</span>
         </div>
-        <div class="driver-stat-box">
-          <div class="driver-stat-val num">${myTaken.length}</div>
-          <div class="driver-stat-lbl">我已接派送单（可连续抢）</div>
+        <div class="driver-stat-box" data-action="mp-tab" data-tab="mydeliveries" style="cursor:pointer">
+          <span class="driver-stat-lbl">我已接单</span>
+          <span class="driver-stat-val num">${myTaken.length}</span>
         </div>
       </div>
     </div>
 
     ${drv && drv.authStatus !== 'verified' ? `
-      <div class="mp-card" style="background:#FEF2F2;border-color:#FECACA;color:#B91C1C;font-size:12px;font-weight:600">
-        当前切换的师傅“${escapeHtml(drv.name)}”处于“待认证”状态，暂不可抢单；请在右侧管理后台“师傅管理”中审核通过后再抢单。
+      <div class="drv-warn-strip">
+        当前师傅“${escapeHtml(drv.name)}”待认证，请联系管理员在电脑后台审核通过后再抢单。
       </div>
     ` : ''}
 
-    <div class="pill-tabs">
+    <div class="drv-filter-row">
       ${[
-        ['all', `全部 (${allPending.length})`],
-        ['monthly', `月结 (${allPending.filter(o => o.settlement === 'monthly').length})`],
-        ['self', `自费 (${allPending.filter(o => o.settlement === 'self').length})`],
-        ['urgent', `急单 (${urgentCnt})`]
-      ].map(([k, lbl]) => `<button class="pill-tab ${STATE.hallFilter === k ? 'teal-active' : ''}" data-action="hall-filter" data-val="${k}">${lbl}</button>`).join('')}
+        ['all', `全部 ${allPending.length}`],
+        ['urgent', `急单 ${urgentCnt}`],
+        ['monthly', `月结 ${allPending.filter(o => o.settlement === 'monthly').length}`],
+        ['self', `自费 ${allPending.filter(o => o.settlement === 'self').length}`]
+      ].map(([k, lbl]) => `<button class="drv-ftab ${STATE.hallFilter === k ? 'active' : ''}" data-action="hall-filter" data-val="${k}">${lbl}</button>`).join('')}
     </div>
 
     ${list.length === 0
-      ? `<div class="mp-card" style="text-align:center;padding:28px 12px;color:#64748B">当前筛选下大厅暂无待抢订单，可切到旅客端或机场运营端发一笔新单体验秒进大厅！</div>`
+      ? `<div class="drv-card" style="text-align:center;padding:32px 14px;color:#86909C;font-size:14px">目前没有待抢订单，稍后刷新看看</div>`
       : list.map(o => `
-        <div class="ord-card ${o.urgent ? 'urgent' : ''}">
-          <div class="ord-head">
-            <div class="ord-id-row">
-              ${o.urgent ? '<span class="tag tag-urgent">急单置顶</span>' : ''}
-              <span class="tag ${o.settlement === 'monthly' ? 'tag-monthly' : 'tag-self'}">${o.settlement === 'monthly' ? '月结' : '自费'}</span>
-              <span style="font-size:11px;color:#64748B" class="num">${escapeHtml(o.id)}</span>
+        <div class="drv-card ${o.urgent ? 'urgent' : ''}">
+          <div class="drv-card-top">
+            <div class="drv-badges">
+              ${o.urgent ? '<span class="drv-badge-big drv-badge-urgent">急单置顶</span>' : ''}
+              <span class="drv-badge-big ${o.settlement === 'monthly' ? 'drv-badge-monthly' : 'drv-badge-self'}">${o.settlement === 'monthly' ? '月结单' : '自费已付'}</span>
             </div>
-            <span style="font-size:11px;font-weight:700;color:#0F766E">取件 ${escapeHtml(o.pickupTime)}</span>
+            <div class="drv-price-big num">${fmtMoney(o.amount)}</div>
           </div>
-          <div class="ord-route">${escapeHtml(o.siteShort)} → ${escapeHtml(o.areaShort)}</div>
-          <div class="ord-meta">
-            <div>${o.qty} 件行李 · 航班 ${escapeHtml(o.flightNo)} · 行李牌 ${escapeHtml(o.bagTagTail)}</div>
-            <div>目的地：${escapeHtml(o.city)} ${escapeHtml(o.detailAddr)}</div>
-            ${o.note ? `<div>备注：${escapeHtml(o.note)}</div>` : ''}
+
+          <div class="drv-dest-row">
+            <div class="drv-dest-title">送到：${escapeHtml(o.areaShort)}</div>
+            <div class="drv-dest-from">${escapeHtml(o.siteShort)} 取件</div>
           </div>
-          <div class="ord-foot">
+          <div class="drv-addr-line">
+            <span>${escapeHtml(o.city)} ${escapeHtml(o.detailAddr)}</span>
+          </div>
+
+          <div class="drv-key-grid">
             <div>
-              <div class="ord-price num">${fmtMoney(o.amount)}</div>
-              <div style="font-size:10.5px;color:#64748B">${o.settlement === 'monthly' ? escapeHtml(o.monthlyClient || '航司月结') : '旅客已微信支付'}</div>
+              <div class="drv-key-lbl">行李件数</div>
+              <div class="drv-key-val em num">${o.qty} 件</div>
             </div>
-            <button class="btn-grab ${o.urgent ? 'urgent-grab' : ''}" data-action="grab-order" data-id="${o.id}">立即抢单</button>
+            <div>
+              <div class="drv-key-lbl">取件时间</div>
+              <div class="drv-key-val num">${escapeHtml(o.pickupTime)}</div>
+            </div>
+            <div>
+              <div class="drv-key-lbl">航班 / 牌尾</div>
+              <div class="drv-key-val num">${escapeHtml(o.flightNo)}</div>
+            </div>
           </div>
+
+          ${o.note ? `<div class="drv-note-strip">备注：${escapeHtml(o.note)}</div>` : ''}
+
+          <button class="drv-cta-full ${o.urgent ? 'urgent' : ''}" data-action="grab-order" data-id="${o.id}">
+            ${o.urgent ? '急单 · 点一下立即抢单' : '点一下抢单'}
+          </button>
         </div>
       `).join('')
     }
   `;
 }
 
-// ---------- 6. 师傅端：我的派送（四段节点推进 + 手写签名拍照凭证） ----------
+// ---------- 6. 师傅端：我的派送（适老极简大字 · 一键拨号 · 四步灯 · 单一大按钮推进） ----------
 function renderDriverDeliveries() {
   const mine = STATE.orders.filter(o => o.driverId === STATE.activeDriverId);
   const activeList = mine.filter(o => o.status !== 'signed' || !hasCompleteProof(o));
@@ -3620,42 +3867,88 @@ function renderDriverDeliveries() {
   const shown = f === 'done' ? doneList : activeList;
 
   return `
-    <div class="pill-tabs">
-      <button class="pill-tab ${f === 'active' ? 'teal-active' : ''}" data-action="d-deliv-filter" data-val="active">派送中 / 待补凭证 (${activeList.length})</button>
-      <button class="pill-tab ${f === 'done' ? 'teal-active' : ''}" data-action="d-deliv-filter" data-val="done">已签收归档 (${doneList.length})</button>
+    <div class="drv-filter-row cols-2">
+      <button class="drv-ftab ${f === 'active' ? 'active' : ''}" data-action="d-deliv-filter" data-val="active">正在派送 / 待签收 (${activeList.length})</button>
+      <button class="drv-ftab ${f === 'done' ? 'active' : ''}" data-action="d-deliv-filter" data-val="done">已完成签收 (${doneList.length})</button>
     </div>
 
     ${shown.length === 0
-      ? `<div class="mp-card" style="text-align:center;padding:28px 12px;color:#64748B">暂无该状态订单，请先前往“抢单大厅”抢单</div>`
+      ? `<div class="drv-card" style="text-align:center;padding:34px 14px;color:#86909C;font-size:14px">暂无派送单，请点底部“抢单大厅”接单</div>`
       : shown.map(o => {
         const st = getStatusMeta(o.status);
         const miss = getMissingProofLabel(o);
-        let nextBtn = '';
-        if (o.status === 'picked') nextBtn = `<button class="btn-step" data-action="advance-order" data-id="${o.id}" data-next="transit">推进：开始运输 →</button>`;
-        else if (o.status === 'transit') nextBtn = `<button class="btn-step" data-action="advance-order" data-id="${o.id}" data-next="arrived">推进：确认已到达 →</button>`;
-        else if (o.status === 'arrived') nextBtn = `<button class="btn-step" style="background:#059669" data-action="open-sign-modal" data-id="${o.id}">收件人签名 + 拍照签收</button>`;
-        else if (o.status === 'signed' && miss) nextBtn = `<button class="btn-step" style="background:#DC2626" data-action="open-sign-modal" data-id="${o.id}">补传缺失凭证</button>`;
+        const stepLabels = ['1.取件', '2.运输', '3.到达', '4.签收'];
+        const phoneSpaced = String(o.senderPhone || '').replace(/^(\d{3})(\d{4})(\d{4})$/, '$1 $2 $3');
+
+        let ctaHtml = '';
+        if (o.status === 'picked') {
+          ctaHtml = `<button class="drv-cta-full blue" data-action="advance-order" data-id="${o.id}" data-next="transit">我已装车，开始运输</button>`;
+        } else if (o.status === 'transit') {
+          ctaHtml = `<button class="drv-cta-full amber" data-action="advance-order" data-id="${o.id}" data-next="arrived">已送到楼下，确认到达</button>`;
+        } else if (o.status === 'arrived') {
+          ctaHtml = `<button class="drv-cta-full green" data-action="open-sign-modal" data-id="${o.id}">收件人签字并拍照签收</button>`;
+        } else if (o.status === 'signed' && miss) {
+          ctaHtml = `<button class="drv-cta-full red" data-action="open-sign-modal" data-id="${o.id}">立即补传签名 / 行李照片</button>`;
+        } else {
+          ctaHtml = `<div style="padding:10px;border-radius:11px;background:#ECFBF4;color:#098A5B;font-size:13.5px;font-weight:600;text-align:center">✓ 签名与照片齐全，已计入可结金额</div>`;
+        }
 
         return `
-          <div class="ord-card ${o.urgent ? 'urgent' : ''}">
-            <div class="ord-head">
-              <div class="ord-id-row">
-                ${o.urgent ? '<span class="tag tag-urgent">急单</span>' : ''}
-                <span style="font-size:11.5px;font-weight:700;color:#334155" class="num">${escapeHtml(o.id)}</span>
-                <span class="tag ${o.settlement === 'monthly' ? 'tag-monthly' : 'tag-self'}">${o.settlement === 'monthly' ? '月结' : '自费'}</span>
+          <div class="drv-card ${o.urgent ? 'urgent' : ''}">
+            <div class="drv-card-top">
+              <div class="drv-badges">
+                ${o.urgent ? '<span class="drv-badge-big drv-badge-urgent">急单</span>' : ''}
+                <span class="st-badge ${st.cls}" style="font-size:12px;padding:3px 10px">${st.label}</span>
               </div>
-              <span class="st-badge ${st.cls}">${st.label}</span>
+              <div class="drv-price-big num" style="font-size:19px">${fmtMoney(o.amount)}</div>
             </div>
-            <div class="ord-route">${escapeHtml(o.siteShort)} → ${escapeHtml(o.areaShort)}</div>
-            <div class="ord-meta">
-              <div>收件人：${escapeHtml(o.senderName)} (${escapeHtml(o.senderPhone)}) · ${o.qty} 件</div>
-              <div>地址：${escapeHtml(o.city)} ${escapeHtml(o.detailAddr)}</div>
-              ${miss ? `<div style="color:#DC2626;font-weight:700;margin-top:3px">缺凭证拦截：${escapeHtml(miss)}（补齐后方计入可结金额）</div>` : ''}
+
+            <div class="drv-dest-row">
+              <div class="drv-dest-title">送到：${escapeHtml(o.areaShort)}</div>
+              <button class="btn-xs" data-action="copy-addr" data-addr="${escapeHtml(o.city + o.detailAddr)}">复制地址</button>
             </div>
-            <div class="ord-foot">
-              <button class="btn-ghost-sm" data-action="view-order" data-id="${o.id}">详情</button>
-              ${nextBtn || '<span class="tag tag-ok">凭证齐全 · 可结算</span>'}
+            <div class="drv-addr-line">
+              <span>${escapeHtml(o.city)} ${escapeHtml(o.detailAddr)}</span>
             </div>
+
+            <div class="drv-key-grid">
+              <div>
+                <div class="drv-key-lbl">件数</div>
+                <div class="drv-key-val em num">${o.qty} 件</div>
+              </div>
+              <div>
+                <div class="drv-key-lbl">航班号</div>
+                <div class="drv-key-val num">${escapeHtml(o.flightNo)}</div>
+              </div>
+              <div>
+                <div class="drv-key-lbl">行李牌尾号</div>
+                <div class="drv-key-val em num">${escapeHtml(o.bagTagTail)}</div>
+              </div>
+            </div>
+
+            <div class="drv-contact-bar">
+              <div>
+                <div class="drv-contact-name">收件人：${escapeHtml(o.senderName)}</div>
+                <div class="drv-contact-phone num">${escapeHtml(phoneSpaced)}</div>
+              </div>
+              <button class="drv-call-btn" data-action="call-recipient" data-name="${escapeHtml(o.senderName)}" data-phone="${escapeHtml(o.senderPhone)}">
+                拨打电话
+              </button>
+            </div>
+
+            <div class="drv-steps-row">
+              ${stepLabels.map((lbl, idx) => {
+                const n = idx + 1;
+                const cls = st.stepIdx > n ? 'done' : (st.stepIdx === n ? 'cur' : '');
+                return `<div class="drv-step-pill ${cls}">${st.stepIdx > n ? '✓ ' : ''}${lbl}</div>`;
+              }).join('')}
+            </div>
+
+            ${miss ? `<div class="drv-warn-strip">注意：${escapeHtml(miss)}，补齐后才会结算这笔钱</div>` : ''}
+
+            ${ctaHtml}
+
+            <button class="drv-sub-link" data-action="view-order" data-id="${o.id}">查看完整单号与凭证详情 ›</button>
           </div>
         `;
       }).join('')
@@ -4947,48 +5240,47 @@ function renderSignModal(orderId) {
     <div class="modal-box wide">
       <div class="modal-head">
         <div>
-          <div class="modal-title">${o.status === 'signed' ? '补传签收凭证' : '送达签收 · 提交双凭证（电子签名 + 行李照片）'}</div>
-          <div style="font-size:11.5px;color:#64748B;margin-top:2px">单号 ${escapeHtml(o.id)} · 收件人 ${escapeHtml(o.senderName)} · 缺任一凭证将触发后台预警并拦截结算</div>
+          <div class="modal-title" style="font-size:16px">${o.status === 'signed' ? '补传签收凭证' : '送达签收（2 步完成）'}</div>
+          <div style="font-size:12px;color:#4E5969;margin-top:2px">收件人：${escapeHtml(o.senderName)} · 签字和拍照都完成后自动结算</div>
         </div>
         <button class="modal-close" data-action="close-modal">×</button>
       </div>
       <div class="modal-body">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
           <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-              <strong style="font-size:12.5px">1. 收件人手写电子签名</strong>
-              <div style="display:flex;gap:5px">
-                <button class="btn-xs primary" id="btnAutoSign" data-action="sig-demo-stroke">一键手写示范</button>
-                <button class="btn-xs" data-action="sig-clear">清空重写</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+              <strong style="font-size:14px;font-weight:600;color:#1D2433">第一步：请收件人手写签字</strong>
+              <div style="display:flex;gap:6px">
+                <button class="btn-xs primary" id="btnAutoSign" data-action="sig-demo-stroke">示范签字</button>
+                <button class="btn-xs" data-action="sig-clear">重写</button>
               </div>
             </div>
-            ${alreadyHasSig ? `<div style="font-size:11px;color:#098A5B;margin-bottom:4px">该单已有签名（重签将覆盖，不重签保留原签名）</div>` : ''}
+            ${alreadyHasSig ? `<div style="font-size:11.5px;color:#098A5B;margin-bottom:4px">已有签名，不重写将自动保留</div>` : ''}
             <div class="sig-canvas-wrap">
-              <div class="sig-watermark">请收件人在此手写签名</div>
+              <div class="sig-watermark">请用手指在此签字</div>
               <canvas id="sigCanvas" class="sig-canvas" width="320" height="152"></canvas>
             </div>
-            <div style="font-size:11px;color:#86909C;margin-top:5px">支持鼠标或手机手指直接在框内流畅签字</div>
           </div>
 
           <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-              <strong style="font-size:12.5px;font-weight:600">2. 行李送达现场实拍照片</strong>
-              <label class="btn-xs" style="cursor:pointer">本地选图<input type="file" accept="image/*" id="sigFileInput" style="display:none"/></label>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+              <strong style="font-size:14px;font-weight:600;color:#1D2433">第二步：拍一张行李照片</strong>
+              <label class="btn-xs primary" style="cursor:pointer">相册 / 拍照<input type="file" accept="image/*" id="sigFileInput" style="display:none"/></label>
             </div>
-            <div style="display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap">
-              <button class="btn-xs ${sigState.photoMode === 'delivery' ? 'primary' : ''}" data-action="sig-photo-mode" data-val="delivery">实拍：大堂送达图</button>
-              <button class="btn-xs ${sigState.photoMode === 'airport' ? 'primary' : ''}" data-action="sig-photo-mode" data-val="airport">实拍：T3 交接图</button>
-              <button class="btn-xs ${sigState.photoMode === 'none' ? 'danger' : ''}" data-action="sig-photo-mode" data-val="none">暂不传照片（测缺凭证拦截）</button>
+            <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+              <button class="btn-xs ${sigState.photoMode === 'delivery' ? 'primary' : ''}" data-action="sig-photo-mode" data-val="delivery">大堂送达图</button>
+              <button class="btn-xs ${sigState.photoMode === 'airport' ? 'primary' : ''}" data-action="sig-photo-mode" data-val="airport">T3 交接图</button>
+              <button class="btn-xs ${sigState.photoMode === 'none' ? 'danger' : ''}" data-action="sig-photo-mode" data-val="none">测试不传照片</button>
             </div>
             ${previewSrc
               ? `<div class="proof-frame"><img src="${previewSrc}" alt="实拍预览" class="proof-img"/><span class="proof-stamp num">2026-12-16 · 深圳送达实拍留档</span></div>`
-              : `<div style="height:152px;border-radius:12px;background:#FFF7F8;border:1px dashed #F5A3B5;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:12px;color:#B91C3B;font-weight:500">${alreadyHasPhoto ? '保留原已传照片' : '未上传行李照片：提交后右侧管理后台将立刻弹出“待补凭证”预警并冻结该单结算！'}</div>`}
+              : `<div style="height:152px;border-radius:12px;background:#FFF7F8;border:1px dashed #F5A3B5;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:12.5px;color:#B91C3B;font-weight:500">${alreadyHasPhoto ? '保留原已传照片' : '未上传行李照片：提交后后台将标红预警并暂缓结算'}</div>`}
           </div>
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn-admin outline" data-action="close-modal">取消</button>
-        <button class="btn-admin green" id="btnSubmitSignProof" data-action="submit-sign-proof" data-id="${o.id}">确认提交并实时同步后台</button>
+        <button class="btn-admin outline" style="height:40px" data-action="close-modal">先返回</button>
+        <button class="btn-admin green" style="height:40px;padding:0 22px;font-size:14px" id="btnSubmitSignProof" data-action="submit-sign-proof" data-id="${o.id}">确认签收完成</button>
       </div>
     </div>
   `;
@@ -5400,6 +5692,13 @@ document.addEventListener('click', (e) => {
     const txt = btn.dataset.addr || '';
     if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
     showToast('已复制派送地址：' + txt);
+    return;
+  }
+  if (act === 'call-recipient') {
+    const name = btn.dataset.name || '收件人';
+    const phone = btn.dataset.phone || '';
+    if (navigator.clipboard) navigator.clipboard.writeText(phone).catch(() => {});
+    showToast(`正在呼叫 ${name}（${phone}）· 真机将直接拉起手机拨号`);
     return;
   }
 
